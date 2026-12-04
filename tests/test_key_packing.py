@@ -5,10 +5,10 @@ from pathlib import Path
 
 import pytest
 
-from ..pipeline.key_packing import (
+from pipeline.key_packing import (
     pack_key, unpack_key, compress_key, decompress_key, pack_file, unpack_file,
 )
-from ..pipeline.decoder import _load_artifact_layout
+from pipeline.decoder import _load_artifact_layout
 
 
 @pytest.mark.parametrize('count', [1, 2, 3, 7, 8, 9, 255, 256, 257, 10000])

@@ -205,7 +205,7 @@ def main(argv=None):
             channel=_channel_from_args(args),
             output_path=args.output,
         )
-        print(f"模拟读段已写入：{output_path}")
+        print(f"Simulated reads written to: {output_path}")
         return output_path
 
     if args.command == "decode":

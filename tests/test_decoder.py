@@ -6,14 +6,14 @@ from unittest import mock
 
 import numpy as np
 
-from ..ecc import bcjr
-from ..ecc.trellis_encoding import (
+from ecc import bcjr
+from ecc.trellis_encoding import (
     ConstrainedTrellis,
     PAIR_TO_SYMBOL,
     TRELLIS,
     encode_constrained,
 )
-from ..ecc.rs import (
+from ecc.rs import (
     vertical_rs_decode_hard,
     vertical_rs_decode_adaptive,
     vertical_rs_encode,

@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parent
 
 extensions = [
     Extension(
-        "Beezy.ecc._bcjr_cython",
+        "ecc._bcjr_cython",
         [str(ROOT / "ecc" / "_bcjr_cython.pyx")],
         include_dirs=[np.get_include()],
         extra_compile_args=["-O3"],
@@ -21,11 +21,9 @@ extensions = [
 setup(
     name="beezy-bcjr-kernels",
     packages=find_packages(
-        where=str(ROOT.parent),
-        include=["Beezy", "Beezy.*"],
-        exclude=["Beezy.tests", "Beezy.tests.*"],
+        where=str(ROOT),
+        exclude=["tests", "tests.*"],
     ),
-    package_dir={"Beezy": "."},
     ext_modules=cythonize(
         extensions,
         compiler_directives={

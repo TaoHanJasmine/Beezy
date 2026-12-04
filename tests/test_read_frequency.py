@@ -6,7 +6,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from ..pipeline.read_frequency import (
+from pipeline.read_frequency import (
     UINT64_MAX,
     _increment_uint64,
     read_raw_frequency_table,

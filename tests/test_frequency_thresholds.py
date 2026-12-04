@@ -2,10 +2,10 @@
 
 import pytest
 
-from ..indexing.index_construction import construct_strand_indices
-from ..indexing.index_recovery.frequency_aggregation import aggregate_bcjr_payloads_by_frequency
-from ..indexing.index_recovery.frequency_recovery import recover_strand_indices_by_frequency
-from ..pipeline.data_io import bytes_to_dna_sequences
+from indexing.index_construction import construct_strand_indices
+from indexing.index_recovery.frequency_aggregation import aggregate_bcjr_payloads_by_frequency
+from indexing.index_recovery.frequency_recovery import recover_strand_indices_by_frequency
+from pipeline.data_io import bytes_to_dna_sequences
 
 
 def test_aggregation_configurable_threshold_and_default_equivalence():

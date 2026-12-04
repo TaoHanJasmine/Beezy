@@ -180,10 +180,10 @@ def encode(
             legacy_metadata_path.unlink()
 
     print(
-        "ECC编码完成："
-        f"数据 {data_strand_count} 条，RS校验 {parity_strand_count} 条，"
-        f"索引后 {len(indexed_strands[0])} nt，"
-        f"编码链 {len(encoded_strands[0])} nt。"
+        "ECC encoding complete: "
+        f"{data_strand_count} data strands, {parity_strand_count} RS parity strands, "
+        f"{len(indexed_strands[0])} nt indexed, "
+        f"{len(encoded_strands[0])} nt encoded."
     )
     return tree_seed, collision_count, collision_groups
 

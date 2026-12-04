@@ -3,7 +3,7 @@ import sqlite3
 
 import pytest
 
-from ..pipeline import bcjr_cache as cache
+from pipeline import bcjr_cache as cache
 
 CHANNEL = {'ps': .00233602, 'pi': .00067446, 'pd': .00441979}
 
@@ -38,8 +38,8 @@ def test_increment_and_interrupted_batches(tmp_path, monkeypatch):
 
 
 def test_production_pipeline_reuses_results_with_new_frequencies(tmp_path, monkeypatch):
-    from ..pipeline.encoder import encode
-    from ..pipeline.decoder import decode
+    from pipeline.encoder import encode
+    from pipeline.decoder import decode
     source = tmp_path / 'source.bin'
     source.write_bytes(bytes(range(110)))
     prefix = str(tmp_path / 'case')

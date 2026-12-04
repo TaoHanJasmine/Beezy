@@ -4,11 +4,11 @@ import random
 
 import pytest
 
-from ..indexing.header import encode_header, header_checksum_is_valid
-from ..indexing.index_construction import construct_strand_indices
-from ..indexing.index_recovery import frequency_intervals as intervals
-from ..indexing.index_recovery import frequency_recovery as recovery
-from ..indexing.tree import build_base_trees
+from indexing.header import encode_header, header_checksum_is_valid
+from indexing.index_construction import construct_strand_indices
+from indexing.index_recovery import frequency_intervals as intervals
+from indexing.index_recovery import frequency_recovery as recovery
+from indexing.tree import build_base_trees
 
 
 def _payloads(count, seed=719):

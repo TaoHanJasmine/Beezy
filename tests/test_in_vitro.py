@@ -5,7 +5,7 @@ import pytest
 pytest.importorskip("dnaio", reason="Install in_vitro/requirements.txt to test preprocessing")
 pytest.importorskip("cutadapt", reason="Install in_vitro/requirements.txt to test preprocessing")
 
-from ..in_vitro.trim_cutadapt import run
+from in_vitro.trim_cutadapt import run
 
 
 def make_input(tmp_path, expected=None):

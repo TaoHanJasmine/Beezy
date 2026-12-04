@@ -1,6 +1,6 @@
 """Regression checks for rejecting all participants of crossing proposals."""
 from itertools import permutations
-from ..indexing.index_recovery.frequency_recovery import _order_preserving_additions
+from indexing.index_recovery.frequency_recovery import _order_preserving_additions
 
 
 def test_all_inversion_participants_are_deferred():

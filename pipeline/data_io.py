@@ -126,7 +126,7 @@ def encode_file_to_dna(input_path, payload_length, *, whiten=False):
         payload_length,
         whiten=whiten,
     )
-    print("碱基总数：", len(data) * 4)
+    print("Total source bases:", len(data) * 4)
     return sequences, len(data)
 
 
@@ -144,7 +144,7 @@ def decode_dna_to_file(
         whiten=whiten,
     )
     Path(output_path).write_bytes(data)
-    print(f"文件已成功还原至: {output_path}")
+    print(f"Recovered file written to: {output_path}")
 
 
 __all__ = [

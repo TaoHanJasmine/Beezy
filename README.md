@@ -6,7 +6,7 @@ The repository includes the codec, in vitro sequencing tools, a file recovery ex
 
 ## Installation
 
-Tested with Python 3.11.15 on Linux. From the repository root, install the dependencies in a dedicated environment:
+Tested with Python 3.11.15 on Ubuntu 22.04.5 LTS (Linux x86_64). No non-standard hardware is required; building the optional Cython extension requires a C compiler (tested with GCC 11.4.0). Typical dependency installation takes under 2 minutes on a standard desktop computer. From the repository root, install the dependencies in a dedicated environment:
 
 ```bash
 conda create -n beezy python=3.11 pip
@@ -53,7 +53,7 @@ mkdir -p .example-output
   --recovered .example-output/restored.txt
 ```
 
-Successful recovery prints `File hashes match.`. Outputs are written to `.example-output/`:
+Expected run time is about 1–2 seconds on a standard desktop computer; successful recovery prints `File hashes match.`. Outputs are written to `.example-output/`:
 
 | File | Meaning |
 | --- | --- |

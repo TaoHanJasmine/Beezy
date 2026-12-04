@@ -1,7 +1,7 @@
 import pytest
 
-from ..evaluation.recovery_metrics import score_indices, score_bytes, score_pool
-from ..pipeline.data_io import bytes_to_dna_sequences
+from evaluation.recovery_metrics import score_indices, score_bytes, score_pool
+from pipeline.data_io import bytes_to_dna_sequences
 
 
 def test_indices_not_payload_similarity():
@@ -29,7 +29,7 @@ def test_partial_final_block_excludes_padding_and_missing_does_not_shift():
 
 
 def test_wrong_index_can_still_have_equal_bytes_and_xor_invariance():
-    from ..pipeline.data_io import dna_sequences_to_bytes, _transform_block
+    from pipeline.data_io import dna_sequences_to_bytes, _transform_block
     source=bytes(range(22))
     ref=bytes_to_dna_sequences(source,44,whiten=True)
     ordered={0:ref[1],1:ref[0]}

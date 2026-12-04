@@ -9,8 +9,8 @@ import random
 import tempfile
 import unittest
 
-from ..ecc.bcjr import decode_hard, decode_hard_batch
-from ..ecc.trellis_encoding import (
+from ecc.bcjr import decode_hard, decode_hard_batch
+from ecc.trellis_encoding import (
     BASE_TO_BITS,
     CODEBOOK_SHA256,
     GC_OUTPUT_TABLE,
@@ -25,27 +25,27 @@ from ..ecc.trellis_encoding import (
     codec_info,
     encode_constrained,
 )
-from ..ecc.rs import (
+from ecc.rs import (
     vertical_rs_decode_hard,
     vertical_rs_encode,
 )
-from ..evaluation import compare_file_hashes
-from ..main import build_parser, main as cli_main
-from ..pipeline.decoder import decode
-from ..pipeline.encoder import encode, resolve_parity_strand_count
-from ..pipeline.config import (
+from evaluation import compare_file_hashes
+from main import build_parser, main as cli_main
+from pipeline.decoder import decode
+from pipeline.encoder import encode, resolve_parity_strand_count
+from pipeline.config import (
     DEFAULT_BCJR_CHANNEL,
     DEFAULT_SIMULATION_CHANNEL,
     derive_default_data_strand_count,
 )
-from ..pipeline.data_io import (
+from pipeline.data_io import (
     WHITENING_ALGORITHM,
     WHITENING_SEED,
     WHITENING_VERSION,
     bytes_to_dna_sequences,
     dna_sequences_to_bytes,
 )
-from ..simulation import simulate
+from simulation import simulate
 
 
 ZERO_NOISE = {"ps": 0.0, "pd": 0.0, "pi": 0.0, "column": 0.0}

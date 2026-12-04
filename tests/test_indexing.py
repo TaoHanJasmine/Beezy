@@ -4,7 +4,7 @@ from dataclasses import replace
 import itertools
 import unittest
 
-from ..indexing import (
+from indexing import (
     BaseTree,
     BaseTrees,
     ary4_to_base,
@@ -18,7 +18,7 @@ from ..indexing import (
     restore_absolute_tree_rank,
     tree_order_key,
 )
-from ..indexing.tree import compact_tree_order_key
+from indexing.tree import compact_tree_order_key
 
 
 class IndexingTests(unittest.TestCase):

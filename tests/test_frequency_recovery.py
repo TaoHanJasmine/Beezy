@@ -6,24 +6,24 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from ..indexing import (
+from indexing import (
     build_base_trees,
     construct_strand_indices,
     encode_header,
 )
-from ..indexing.index_recovery.frequency_aggregation import (
+from indexing.index_recovery.frequency_aggregation import (
     aggregate_bcjr_payloads_by_frequency,
 )
-from ..indexing.index_recovery.frequency_intervals import (
+from indexing.index_recovery.frequency_intervals import (
     _decoded_tree_order_key,
     _maximum_cardinality_interval_ranks,
     _pool_bounded_interval_ranks,
 )
-from ..indexing.index_recovery.frequency_recovery import (
+from indexing.index_recovery.frequency_recovery import (
     recover_strand_indices_by_frequency,
 )
-from ..pipeline.decoder import decode
-from ..pipeline.encoder import encode
+from pipeline.decoder import decode
+from pipeline.encoder import encode
 
 
 def _result(strand, marker):
@@ -282,11 +282,11 @@ class PayloadRepresentativeTreeTests(unittest.TestCase):
         candidate_count = 100
         header_order = list(range(candidate_count))
         with patch(
-            "Beezy.indexing.index_recovery.frequency_intervals."
+            "indexing.index_recovery.frequency_intervals."
             "_exact_bidirectional_interval",
             return_value=(None, "mocked_disagreement"),
         ), patch(
-            "Beezy.indexing.index_recovery.frequency_intervals."
+            "indexing.index_recovery.frequency_intervals."
             "_maximum_cardinality_interval_ranks",
             return_value=({0: 0}, {"selected_count": 1}),
         ) as sparse_mock:
@@ -310,11 +310,11 @@ class PayloadRepresentativeTreeTests(unittest.TestCase):
         candidate_count = 50
         header_order = list(range(candidate_count))
         with patch(
-            "Beezy.indexing.index_recovery.frequency_intervals."
+            "indexing.index_recovery.frequency_intervals."
             "_exact_bidirectional_interval",
             return_value=(None, "mocked_disagreement"),
         ), patch(
-            "Beezy.indexing.index_recovery.frequency_intervals."
+            "indexing.index_recovery.frequency_intervals."
             "_maximum_cardinality_interval_ranks",
         ) as sparse_mock:
             additions, _, diagnostics = _pool_bounded_interval_ranks(
@@ -354,7 +354,7 @@ class PayloadRepresentativeTreeTests(unittest.TestCase):
         ]
 
         with patch(
-            "Beezy.indexing.index_recovery.frequency_intervals."
+            "indexing.index_recovery.frequency_intervals."
             "_maximum_cardinality_interval_ranks",
             side_effect=AssertionError("clean strict path invoked rescue DP"),
         ):
@@ -474,7 +474,7 @@ class PayloadRepresentativeTreeTests(unittest.TestCase):
         first_assignments = {0: 0}
         second_assignments = {target: target for target in range(20)}
         with patch(
-            "Beezy.indexing.index_recovery.frequency_recovery."
+            "indexing.index_recovery.frequency_recovery."
             "_recover_initial_assignments",
             side_effect=self._global_recovery_side_effect([
                 (
@@ -552,7 +552,7 @@ class PayloadRepresentativeTreeTests(unittest.TestCase):
         indexed, tree_seed, _, _ = construct_strand_indices(payloads)
         frequencies = [3 if target < 20 else 2 for target in range(100)]
         with patch(
-            "Beezy.indexing.index_recovery.frequency_recovery."
+            "indexing.index_recovery.frequency_recovery."
             "_recover_initial_assignments",
             side_effect=[
                 ({}, {}, {"candidate_count": 100, "recovered_index_count": 0}),
@@ -610,15 +610,15 @@ class PayloadRepresentativeTreeTests(unittest.TestCase):
         )
 
         with patch(
-            "Beezy.indexing.index_recovery.frequency_recovery."
+            "indexing.index_recovery.frequency_recovery."
             "_run_strict_initial_recovery",
             return_value=normal,
         ), patch(
-            "Beezy.indexing.index_recovery.frequency_recovery."
+            "indexing.index_recovery.frequency_recovery."
             "_run_sparse_initial_recovery",
             return_value=rescue,
         ), patch(
-            "Beezy.indexing.index_recovery.frequency_recovery."
+            "indexing.index_recovery.frequency_recovery."
             "_descend_frequency_levels",
             side_effect=[({}, []), ({}, []), ({}, [])],
         ):
@@ -656,7 +656,7 @@ class PayloadRepresentativeTreeTests(unittest.TestCase):
         rescue_assignments = {target: target for target in range(8)}
 
         with patch(
-            "Beezy.indexing.index_recovery.frequency_recovery."
+            "indexing.index_recovery.frequency_recovery."
             "_recover_initial_assignments",
             side_effect=self._global_recovery_side_effect([
                 (
@@ -730,7 +730,7 @@ class PayloadRepresentativeTreeTests(unittest.TestCase):
                 selection["recovery_methods"][target] = "frequency_2_exact_interval_unique_match"
             return {}, []
 
-        module = "Beezy.indexing.index_recovery.frequency_recovery."
+        module = "indexing.index_recovery.frequency_recovery."
         with patch(module + "_run_strict_initial_recovery", return_value=strict), \
                 patch(module + "_run_sparse_initial_recovery", return_value=rescue), \
                 patch(module + "_descend_frequency_levels", side_effect=descend):
@@ -754,11 +754,11 @@ class PayloadRepresentativeTreeTests(unittest.TestCase):
         normal["frequency"] = 5
 
         with patch(
-            "Beezy.indexing.index_recovery.frequency_recovery."
+            "indexing.index_recovery.frequency_recovery."
             "_run_strict_initial_recovery",
             return_value=normal,
         ), patch(
-            "Beezy.indexing.index_recovery.frequency_recovery."
+            "indexing.index_recovery.frequency_recovery."
             "_recover_initial_assignments",
             return_value=(
                 {},
@@ -766,7 +766,7 @@ class PayloadRepresentativeTreeTests(unittest.TestCase):
                 {"candidate_count": 30, "recovered_index_count": 0},
             ),
         ) as recover_mock, patch(
-            "Beezy.indexing.index_recovery.frequency_recovery."
+            "indexing.index_recovery.frequency_recovery."
             "_descend_frequency_levels",
             return_value=({}, []),
         ):
@@ -796,11 +796,11 @@ class PayloadRepresentativeTreeTests(unittest.TestCase):
         )
 
         with patch(
-            "Beezy.indexing.index_recovery.frequency_recovery."
+            "indexing.index_recovery.frequency_recovery."
             "_run_strict_initial_recovery",
             return_value=normal,
         ) as phase_mock, patch(
-            "Beezy.indexing.index_recovery.frequency_recovery."
+            "indexing.index_recovery.frequency_recovery."
             "_descend_frequency_levels",
             return_value=({}, []),
         ):
@@ -848,7 +848,7 @@ class PayloadRepresentativeTreeTests(unittest.TestCase):
             return {}, []
 
         with patch(
-            "Beezy.indexing.index_recovery.frequency_recovery."
+            "indexing.index_recovery.frequency_recovery."
             "_recover_initial_assignments",
             side_effect=self._global_recovery_side_effect([
                 (
@@ -866,7 +866,7 @@ class PayloadRepresentativeTreeTests(unittest.TestCase):
                 ),
             ]),
         ), patch(
-            "Beezy.indexing.index_recovery.frequency_recovery."
+            "indexing.index_recovery.frequency_recovery."
             "_descend_frequency_levels",
             side_effect=finish_normal_path_at_half_of_valid_candidates,
         ):
@@ -942,7 +942,7 @@ class PayloadRepresentativeTreeTests(unittest.TestCase):
         }
 
         with patch(
-            "Beezy.indexing.index_recovery.frequency_recovery."
+            "indexing.index_recovery.frequency_recovery."
             "_recover_initial_assignments",
             side_effect=self._global_recovery_side_effect([
                 (
